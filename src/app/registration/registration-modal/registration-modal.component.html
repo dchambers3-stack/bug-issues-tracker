@@ -1,0 +1,39 @@
+<div class="registration-modal-container">
+  <div class="registration-modal-border">
+    <div class="registration-modal-title">
+      <div class="flex-horizontal">
+        <fa-icon class="bug" [icon]="'bug'"></fa-icon>
+        <h2>Bug Tracker</h2>
+      </div>
+
+      <p class="subheading">Create your account</p>
+    </div>
+    <form [formGroup]="registrationForm" class="registration-inputs">
+      <div>
+        <p class="subheading">Username</p>
+        <input class="input" type="text" formControlName="username" />
+      </div>
+      <div>
+        <p class="subheading">Email</p>
+        <input class="input" type="email" formControlName="email" />
+      </div>
+      <div>
+        <p class="subheading">Password</p>
+        <input class="input" type="password" formControlName="password" />
+        <p class="helper-text">
+          At least 8 characters. Include a mix of letters, numbers, and special characters.
+        </p>
+      </div>
+
+      <div>
+        <button
+          (click)="registerUser()"
+          [disabled]="registrationForm.invalid"
+          class="registration-button"
+        >
+          Register
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

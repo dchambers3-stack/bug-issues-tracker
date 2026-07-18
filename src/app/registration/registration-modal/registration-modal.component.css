@@ -1,0 +1,78 @@
+.registration-modal-border {
+  border: var(--border);
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+  background-color: var(--card-background-color);
+  color: var(--text-color);
+  width: 400px;
+  max-width: 90%;
+  height: auto;
+}
+.registration-modal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+h2 {
+  font-size: var(--heading-two-size);
+}
+.subheading {
+  font-size: var(--p-tag-subheading-size);
+  color: var(--p-tag-subheading-color);
+}
+.flex-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bug {
+  color: var(--icon-color);
+}
+.registration-modal-title {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.registration-inputs {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--input-border-color);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: var(--card-background-color);
+  color: var(--text-color);
+}
+.helper-text {
+  font-size: 0.875em;
+  color: var(--helper-text-color);
+}
+.registration-button {
+  background-color: var(--button-background-color-black);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  width: 100%;
+}
+.registration-button:hover {
+  background-color: var(--button-background-color-blue);
+  color: #ffffff;
+}
