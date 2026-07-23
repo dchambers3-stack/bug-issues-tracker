@@ -1,5 +1,6 @@
 <header class="header">
   <button class="dark-mode-btn" (click)="toggleDarkMode()">
-    <fa-icon class="dark-mode-icon" [icon]="'moon'"></fa-icon>
+    <fa-icon class="dark-mode-icon" [icon]="isDarkMode() ? 'sun' : 'moon'"></fa-icon>
+    <span class="dark-mode-text">{{ isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</span>
   </button>
 </header>

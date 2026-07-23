@@ -60,6 +60,11 @@ h2 {
   font-size: 0.875em;
   color: var(--helper-text-color);
 }
+.error-text {
+  font-size: 0.875em;
+  color: var(--button-background-color-red);
+  margin: 0;
+}
 .registration-button {
   background-color: var(--button-background-color-black);
   color: #ffffff;

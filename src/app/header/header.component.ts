@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 @Component({
@@ -8,8 +8,9 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   imports: [FaIconComponent],
 })
 export class HeaderComponent {
+  protected isDarkMode = signal(document.body.classList.contains('dark-mode'));
+
   protected toggleDarkMode(): void {
-    // Implement dark mode toggle logic here
-    document.body.classList.toggle('dark-mode');
+    this.isDarkMode.set(document.body.classList.toggle('dark-mode'));
   }
 }

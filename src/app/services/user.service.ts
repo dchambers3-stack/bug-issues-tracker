@@ -8,7 +8,14 @@ import { firstValueFrom } from 'rxjs/internal/firstValueFrom';
 export class UserService {
   constructor(private http: HttpClient) {}
   private url = 'https://localhost:7228/api/user';
-  async registerUser(email: string, username: string, password: string): Promise<any> {
-    return firstValueFrom(this.http.post(`${this.url}/register`, { email, username, password }));
+  async registerUser(email: string, username: string, password: string): Promise<string> {
+    return firstValueFrom(
+      this.http.post<string>(`${this.url}/register`, { email, username, password }),
+    );
+  }
+  async loginUser(usernameOrEmail: string, password: string): Promise<string> {
+    return firstValueFrom(
+      this.http.post<string>(`${this.url}/login`, { usernameOrEmail, password }),
+    );
   }
 }

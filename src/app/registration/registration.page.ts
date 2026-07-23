@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RegistrationModalComponent } from './registration-modal/registration-modal.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-registration',
@@ -7,4 +8,10 @@ import { RegistrationModalComponent } from './registration-modal/registration-mo
   styleUrls: ['./registration.page.css'],
   imports: [RegistrationModalComponent],
 })
-export class RegistrationPage {}
+export class RegistrationPage {
+  private router = inject(Router);
+
+  handleRegistration() {
+    this.router.navigate(['/login']);
+  }
+}

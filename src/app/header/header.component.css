@@ -5,11 +5,37 @@
 }
 
 .dark-mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   background: none;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 1.5rem;
+  padding: 0.4rem 0.6rem;
+  transition: border-color 0.2s ease;
+}
+.dark-mode-btn:hover {
+  border-color: var(--dark-mode-icon-color);
 }
 .dark-mode-icon {
   color: var(--dark-mode-icon-color);
+  transition: transform 0.2s ease;
+}
+.dark-mode-btn:hover .dark-mode-icon {
+  transform: translateX(-4px);
+}
+.dark-mode-text {
+  color: var(--dark-mode-icon-color);
+  font-size: 1rem;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.25s ease, opacity 0.2s ease 0.05s;
+}
+.dark-mode-btn:hover .dark-mode-text {
+  max-width: 100px;
+  opacity: 1;
 }
