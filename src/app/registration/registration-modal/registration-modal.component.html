@@ -12,6 +12,13 @@
     </div>
     @if (isLoggingIn()) {
       <form [formGroup]="loginForm" class="registration-inputs">
+        @if (errorMessage()) {
+          <div class="error-banner">
+            <fa-icon class="error-icon" [icon]="'circle-exclamation'"></fa-icon>
+            <p class="error-text">{{ errorMessage() }}</p>
+          </div>
+        }
+
         <div>
           <p class="subheading">Username or Email</p>
           <input class="input" type="text" formControlName="usernameOrEmail" />
@@ -25,10 +32,6 @@
           </p>
         </div>
 
-        @if (errorMessage()) {
-          <p class="error-text">{{ errorMessage() }}</p>
-        }
-
         <div>
           <button (click)="login()" [disabled]="loginForm.invalid" class="registration-button">
             Log In
@@ -37,6 +40,13 @@
       </form>
     } @else {
       <form [formGroup]="registrationForm" class="registration-inputs">
+        @if (errorMessage()) {
+          <div class="error-banner">
+            <fa-icon class="error-icon" [icon]="'circle-exclamation'"></fa-icon>
+            <p class="error-text">{{ errorMessage() }}</p>
+          </div>
+        }
+
         <div>
           <p class="subheading">Username</p>
           <input class="input" type="text" formControlName="username" />
@@ -52,10 +62,6 @@
             At least 8 characters. Include a mix of letters, numbers, and special characters.
           </p>
         </div>
-
-        @if (errorMessage()) {
-          <p class="error-text">{{ errorMessage() }}</p>
-        }
 
         <div>
           <button

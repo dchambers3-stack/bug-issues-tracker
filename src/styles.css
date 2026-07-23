@@ -51,6 +51,8 @@ body {
   --border: 1px solid rgb(182, 178, 178);
   --helper-text-color: #999999;
   --dark-mode-icon-color: #0f0f0f;
+  --error-background-color: #fdecea;
+  --error-text-color: #c0392b;
 }
 
 body.dark-mode {
@@ -63,4 +65,6 @@ body.dark-mode {
   --p-tag-subheading-color: #cccccc;
   --border: 1px solid #555555;
   --helper-text-color: #aaaaaa;
+  --error-background-color: #3a2222;
+  --error-text-color: #f5a3a3;
 }

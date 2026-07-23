@@ -60,9 +60,21 @@ h2 {
   font-size: 0.875em;
   color: var(--helper-text-color);
 }
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background-color: var(--error-background-color);
+}
+.error-icon {
+  color: var(--error-text-color);
+  flex-shrink: 0;
+}
 .error-text {
   font-size: 0.875em;
-  color: var(--button-background-color-red);
+  color: var(--error-text-color);
   margin: 0;
 }
 .registration-button {
