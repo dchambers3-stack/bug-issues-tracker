@@ -6,34 +6,67 @@
         <h2>Bug Tracker</h2>
       </div>
 
-      <p class="subheading">Create your account</p>
+      <p class="subheading">
+        {{ isLoggingIn() ? 'Log in to your account' : 'Create your account' }}
+      </p>
     </div>
-    <form [formGroup]="registrationForm" class="registration-inputs">
-      <div>
-        <p class="subheading">Username</p>
-        <input class="input" type="text" formControlName="username" />
-      </div>
-      <div>
-        <p class="subheading">Email</p>
-        <input class="input" type="email" formControlName="email" />
-      </div>
-      <div>
-        <p class="subheading">Password</p>
-        <input class="input" type="password" formControlName="password" />
-        <p class="helper-text">
-          At least 8 characters. Include a mix of letters, numbers, and special characters.
-        </p>
-      </div>
+    @if (isLoggingIn()) {
+      <form [formGroup]="loginForm" class="registration-inputs">
+        <div>
+          <p class="subheading">Username or Email</p>
+          <input class="input" type="text" formControlName="usernameOrEmail" />
+        </div>
 
-      <div>
-        <button
-          (click)="registerUser()"
-          [disabled]="registrationForm.invalid"
-          class="registration-button"
-        >
-          Register
-        </button>
-      </div>
-    </form>
+        <div>
+          <p class="subheading">Password</p>
+          <input class="input" type="password" formControlName="password" />
+          <p class="helper-text">
+            At least 8 characters. Include a mix of letters, numbers, and special characters.
+          </p>
+        </div>
+
+        @if (errorMessage()) {
+          <p class="error-text">{{ errorMessage() }}</p>
+        }
+
+        <div>
+          <button (click)="login()" [disabled]="loginForm.invalid" class="registration-button">
+            Log In
+          </button>
+        </div>
+      </form>
+    } @else {
+      <form [formGroup]="registrationForm" class="registration-inputs">
+        <div>
+          <p class="subheading">Username</p>
+          <input class="input" type="text" formControlName="username" />
+        </div>
+        <div>
+          <p class="subheading">Email</p>
+          <input class="input" type="email" formControlName="email" />
+        </div>
+        <div>
+          <p class="subheading">Password</p>
+          <input class="input" type="password" formControlName="password" />
+          <p class="helper-text">
+            At least 8 characters. Include a mix of letters, numbers, and special characters.
+          </p>
+        </div>
+
+        @if (errorMessage()) {
+          <p class="error-text">{{ errorMessage() }}</p>
+        }
+
+        <div>
+          <button
+            (click)="registerUser()"
+            [disabled]="registrationForm.invalid"
+            class="registration-button"
+          >
+            Register
+          </button>
+        </div>
+      </form>
+    }
   </div>
 </div>
