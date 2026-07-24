@@ -1,0 +1,7 @@
+<div>
+  <p class="subheading">{{ label() }}</p>
+  <input class="input" [type]="type()" [formControl]="control()" />
+  @if (helperText()) {
+    <p class="helper-text">{{ helperText() }}</p>
+  }
+</div>

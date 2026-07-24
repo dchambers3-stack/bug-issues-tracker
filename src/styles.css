@@ -30,6 +30,8 @@ body {
   --text-color: #1a1a1a;
   --icon-color: rgb(58, 58, 197);
   --input-border-color: #cccccc;
+  --pill-background-color: #e6f1fb;
+  --pill-text-color: #0c447c;
 
   --button-background-color-blue: #007bff;
   --button-background-color-red: #dc3545;
@@ -67,4 +69,29 @@ body.dark-mode {
   --helper-text-color: #aaaaaa;
   --error-background-color: #3a2222;
   --error-text-color: #f5a3a3;
+  --pill-background-color: #e6f1fb;
+  --pill-text-color: #0c447c;
+}
+.cancel-button {
+  background-color: white;
+  color: #000000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid #0a0a0a;
+  cursor: pointer;
+}
+.save-button {
+  background-color: black;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cancel-button:hover {
+  background-color: #f0f0f0;
+}
+.save-button:hover {
+  background-color: #333333;
 }

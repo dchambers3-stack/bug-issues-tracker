@@ -19,6 +19,12 @@
 .dark-mode-btn:hover {
   border-color: var(--dark-mode-icon-color);
 }
+.settings-icon {
+  color: var(--dark-mode-icon-color);
+}
+.settings-btn:hover {
+  border-color: transparent;
+}
 .dark-mode-icon {
   color: var(--dark-mode-icon-color);
   transition: transform 0.2s ease;

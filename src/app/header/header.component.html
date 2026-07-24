@@ -3,4 +3,7 @@
     <fa-icon class="dark-mode-icon" [icon]="isDarkMode() ? 'sun' : 'moon'"></fa-icon>
     <span class="dark-mode-text">{{ isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</span>
   </button>
+  <button class="dark-mode-btn settings-btn" (click)="openAccountSettings()">
+    <fa-icon class="settings-icon" [icon]="'gear'"></fa-icon>
+  </button>
 </header>

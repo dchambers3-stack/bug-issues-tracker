@@ -1,0 +1,43 @@
+<section class="edit-profile-section registration-modal-container">
+  <div class="registration-modal-border">
+    <app-profile-avatar></app-profile-avatar>
+    <form class="form-flex" [formGroup]="editProfileForm">
+      <app-form-field label="Username" [control]="editProfileForm.controls.username">
+      </app-form-field>
+      <app-form-field label="Email" type="email" [control]="editProfileForm.controls.email">
+      </app-form-field>
+
+      <app-form-field
+        label="New Password"
+        type="password"
+        [control]="editProfileForm.controls.password"
+        helperText="At least 8 characters. Include a mix of letters, numbers, and special characters."
+      >
+      </app-form-field>
+      <app-form-field
+        label="Confirm New Password"
+        type="password"
+        [control]="editProfileForm.controls.confirmNewPassword"
+        helperText="Re-enter your new password for confirmation."
+      >
+      </app-form-field>
+      @if (!passwordsMatch()) {
+        <div class="error-banner">
+          <fa-icon class="error-icon" [icon]="'circle-exclamation'"></fa-icon>
+          <p class="error-text">Passwords do not match.</p>
+        </div>
+      }
+      <div class="button-position-footer">
+        <button class="cancel-button" type="button" (click)="cancelUpdate()">Cancel</button>
+        <button
+          class="save-button"
+          type="submit"
+          [disabled]="!passwordsMatch()"
+          (click)="updateProfile()"
+        >
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

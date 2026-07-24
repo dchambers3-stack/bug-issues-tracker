@@ -1,0 +1,49 @@
+.registration-modal-border {
+  border: var(--border);
+  padding: 10px;
+  margin: 10px;
+  border-radius: 5px;
+  background-color: var(--card-background-color);
+  color: var(--text-color);
+  width: 400px;
+  max-width: 90%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.registration-modal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+.form-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background-color: var(--error-background-color);
+}
+.error-icon {
+  color: var(--error-text-color);
+  flex-shrink: 0;
+}
+.error-text {
+  font-size: 0.875em;
+  color: var(--error-text-color);
+  margin: 0;
+}
+.button-position-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}

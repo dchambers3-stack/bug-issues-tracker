@@ -1,0 +1,21 @@
+<div>
+  <!-- Profile avatar image.  Need to add to second part of condition if they have an uploaded photo.  Replace Daniel Chambers with individual's name -->
+  <div class="image-flex">
+    <img
+      class="img-avatar"
+      [src]="
+        !hasProfilePicture()
+          ? `https://ui-avatars.com/api/?name=${authService.currentUser()?.firstName}+${authService.currentUser()?.lastName}&background=e6f1fb&color=0c447c`
+          : ''
+      "
+      alt="Profile Avatar"
+    />
+    <div>
+      <!-- Replace with real data -->
+      <h2>
+        {{ authService.currentUser()?.firstName + ' ' + authService.currentUser()?.lastName }}
+      </h2>
+      <p class="profile-info-pill">{{ authService.currentUser()?.role }}</p>
+    </div>
+  </div>
+</div>

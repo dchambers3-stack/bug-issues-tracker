@@ -19,18 +19,16 @@
           </div>
         }
 
-        <div>
-          <p class="subheading">Username or Email</p>
-          <input class="input" type="text" formControlName="usernameOrEmail" />
-        </div>
+        <app-form-field label="Username or Email" [control]="loginForm.controls.usernameOrEmail">
+        </app-form-field>
 
-        <div>
-          <p class="subheading">Password</p>
-          <input class="input" type="password" formControlName="password" />
-          <p class="helper-text">
-            At least 8 characters. Include a mix of letters, numbers, and special characters.
-          </p>
-        </div>
+        <app-form-field
+          label="Password"
+          type="password"
+          [control]="loginForm.controls.password"
+          helperText="At least 8 characters. Include a mix of letters, numbers, and special characters."
+        >
+        </app-form-field>
 
         <div>
           <button (click)="login()" [disabled]="loginForm.invalid" class="registration-button">
@@ -47,21 +45,24 @@
           </div>
         }
 
-        <div>
-          <p class="subheading">Username</p>
-          <input class="input" type="text" formControlName="username" />
-        </div>
-        <div>
-          <p class="subheading">Email</p>
-          <input class="input" type="email" formControlName="email" />
-        </div>
-        <div>
-          <p class="subheading">Password</p>
-          <input class="input" type="password" formControlName="password" />
-          <p class="helper-text">
-            At least 8 characters. Include a mix of letters, numbers, and special characters.
-          </p>
-        </div>
+        <app-form-field label="First Name" [control]="registrationForm.controls.firstName">
+        </app-form-field>
+        <app-form-field label="Last Name" [control]="registrationForm.controls.lastName">
+        </app-form-field>
+        <app-form-field label="Username" [control]="registrationForm.controls.username">
+        </app-form-field>
+        <app-form-field
+          label="Email"
+          type="email"
+          [control]="registrationForm.controls.email"
+        ></app-form-field>
+        <app-form-field
+          label="Password"
+          type="password"
+          [control]="registrationForm.controls.password"
+          helperText="At least 8 characters. Include a mix of letters, numbers, and special characters."
+        >
+        </app-form-field>
 
         <div>
           <button

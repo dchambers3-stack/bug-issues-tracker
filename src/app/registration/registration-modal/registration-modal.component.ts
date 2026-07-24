@@ -5,12 +5,13 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { UserService } from '../../services/user.service';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth/auth.service';
+import { FormFieldComponent } from '../../shared/form-field/form-field.component';
 
 @Component({
   selector: 'app-registration-modal',
   templateUrl: './registration-modal.component.html',
   styleUrls: ['./registration-modal.component.css'],
-  imports: [FaIconComponent, ReactiveFormsModule],
+  imports: [FaIconComponent, ReactiveFormsModule, FormFieldComponent],
 })
 export class RegistrationModalComponent {
   private userService = inject(UserService);
@@ -25,6 +26,8 @@ export class RegistrationModalComponent {
   protected errorMessage = signal<string | null>(null);
 
   registrationForm = this.fb.group({
+    firstName: [null, Validators.required],
+    lastName: [null, Validators.required],
     username: [null, Validators.required],
     email: [null, [Validators.required, Validators.email]],
     password: [null, [Validators.required, Validators.minLength(8)]],
@@ -38,6 +41,8 @@ export class RegistrationModalComponent {
     this.errorMessage.set(null);
     try {
       await this.userService.registerUser(
+        this.registrationForm.controls.firstName.value ?? '',
+        this.registrationForm.controls.lastName.value ?? '',
         this.registrationForm.controls.email.value ?? '',
         this.registrationForm.controls.username.value ?? '',
         this.registrationForm.controls.password.value ?? '',

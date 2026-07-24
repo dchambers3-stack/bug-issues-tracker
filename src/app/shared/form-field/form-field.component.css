@@ -1,0 +1,17 @@
+.subheading {
+  font-size: var(--p-tag-subheading-size);
+  color: var(--p-tag-subheading-color);
+}
+.input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--input-border-color);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: var(--card-background-color);
+  color: var(--text-color);
+}
+.helper-text {
+  font-size: 0.875em;
+  color: var(--helper-text-color);
+}

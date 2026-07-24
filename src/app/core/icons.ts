@@ -7,6 +7,17 @@ import {
   faMoon,
   faSun,
   faCircleExclamation,
+  faGear,
 } from '@fortawesome/free-solid-svg-icons';
 
-export const APP_ICONS = [faBug, faTrash, faPlus, faUser, faMoon, faSun, faCircleExclamation];
+export const APP_ICONS = [
+  faBug,
+  faTrash,
+  faPlus,
+  faUser,
+  faMoon,
+  faSun,
+  faCircleExclamation,
+  faGear,
+  faCircleExclamation,
+];

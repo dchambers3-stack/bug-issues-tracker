@@ -23,4 +23,9 @@ export const routes: Routes = [
     pathMatch: 'full',
     redirectTo: () => (inject(AuthService).isAuthenticated() ? '/dashboard' : '/login'),
   },
+  {
+    path: 'edit-profile/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./profile/edit-profile.page').then((m) => m.EditProfilePage),
+  },
 ];
